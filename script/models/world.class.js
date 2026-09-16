@@ -34,10 +34,10 @@ class World {
     }
 
     checkThrowObjects(){
-       if (this.keyboard.D) {
-        let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
-        this.throwableObjects.push(bottle);
-       } 
+        if (this.keyboard.D) {
+            let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
+            this.throwableObjects.push(bottle);
+        } 
     }
 
     checkCollisions() {
@@ -46,6 +46,15 @@ class World {
                 this.character.hit();
                 this.statusBar.setPercentage(this.character.energy)
             }  
+        });
+    }
+
+    checkPickUp() {
+        this.level.throwableObjects.forEach((throwableObject) => {
+            if (this.character.isColliding(throwableObject)) {
+                this.character.pull();
+                this.statusBarBottle.setPercentage(this.character.energy)
+            }
         });
     }
 

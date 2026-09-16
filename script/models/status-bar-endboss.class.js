@@ -11,8 +11,7 @@ class StatusBarEndboss extends DrawalbeObject {
     ]
 
     percentage = 100; 
-
-
+ 
     constructor() {
         super();
         this.loadImages(this.IMAGES);
