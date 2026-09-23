@@ -24,7 +24,6 @@ class Chicken extends MovableObject {
         this.animate();
     }
 
-
     animate() {
         setInterval(() => {
             this.moveLeft();
@@ -41,5 +40,4 @@ class Chicken extends MovableObject {
         })
     }
     
-
 }

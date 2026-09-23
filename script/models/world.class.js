@@ -10,6 +10,7 @@ class World {
     statusBarCoin = new StatusBarCoin();
     statusBarEndboss = new StatusBarEndboss();
     throwableObjects = [];
+    coin = [];
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
@@ -81,6 +82,7 @@ class World {
         this.addToObjectMap(this.level.enemies);
         this.addToMap(this.statusBarEndboss);
         this.addToObjectMap(this.throwableObjects);
+        this.addToObjectMap(this.coin);
         this.ctx.translate(-this.camera_x, 0);
         
 
