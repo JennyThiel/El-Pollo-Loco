@@ -1,4 +1,4 @@
-class StatusBarBottle extends DrawalbeObject {
+class StatusBarBottle extends DrawableObject {
 
     
     IMAGES = [

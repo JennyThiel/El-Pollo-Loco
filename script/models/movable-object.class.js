@@ -1,10 +1,11 @@
-class MovableObject extends DrawalbeObject {
+class MovableObject extends DrawableObject {
     speed = 0.15;
     otherDirection = false;
     speedY = 0;
     acceleration = 2.5;
     energy = 100;
     lastHit = 0;
+    groundY = 135;
 
 
     applyGravity() {

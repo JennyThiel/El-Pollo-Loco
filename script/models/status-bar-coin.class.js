@@ -1,4 +1,4 @@
-class StatusBarCoin extends DrawalbeObject {
+class StatusBarCoin extends DrawableObject {
 
     
     IMAGES = [

@@ -1,4 +1,4 @@
-class StatusBar extends DrawalbeObject {
+class StatusBar extends DrawableObject {
 
     
     IMAGES = [
