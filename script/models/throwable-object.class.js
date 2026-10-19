@@ -23,15 +23,21 @@ class ThrowableObject extends MovableObject {
         this.x = x;
         this.y = y;
         this.height = 60;
-        this.width = 50;
+        this.width = 40;
+        this.offset = { top: 10, left: 10, right: 10, bottom: 10 };
+        this.direction = direction;
+        this.groundY = 360;
+        this.splashed = false;
         this.throw();
         this.animate();
     }
     
     animate() {
         setInterval(() => {
-            this.playAnimation(this.IMAGES_ROTATION);
-        })
+            if (!this.splashed) {
+                this.playAnimation(this.IMAGES_ROTATION);
+            }
+        }, 100);
     }
 
     throw() {
@@ -40,5 +46,19 @@ class ThrowableObject extends MovableObject {
         setInterval(() => {
             this.x += 10;
         }, 25);
+    }
+
+    splash() {
+        if (this.splashed) return;
+        this.splashed = true;
+        this.speedY = 0;
+        this.speed = 0;
+        this.currentDeadImage = 0;
+        let splashInterval = setInterval(() => {
+            this.playAnimationOnce(this.IMAGES_SPLASH);
+            if (this.currentDeadImage >= this.IMAGES_SPLASH.length) {
+                clearInterval(splashInterval);
+            }
+        }, 100);
     }
 }
