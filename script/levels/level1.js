@@ -45,7 +45,28 @@ const level1 = new Level (
     ],
 
     [
-        new ThrowableObject('img/6_salsa_bottle/1_salsa_bottle_on_ground.png'),
+        new Coin(150),
+        new Coin(300),
+        new Coin(500),
+        new Coin(750),
+        new Coin(1000),
+        new Coin(1300),
+        new Coin(1600),
+        new Coin(1900),
+        new Coin(2200),
+    ],
+
+    [
+        new Bottle(400, 0),
+        new Bottle(800, 1),
+        new Bottle(1200, 0),
+        new Bottle(1600, 1),
+        new Bottle(2000, 0),
+        new Bottle(600, 0),
+        new Bottle(1300, 1),
+        new Bottle(1400, 0),
+        new Bottle(1800, 1),
+        new Bottle(21000, 0),
     ],
 
 );

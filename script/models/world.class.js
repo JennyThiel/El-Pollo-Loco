@@ -10,12 +10,13 @@ class World {
     statusBarCoin = new StatusBarCoin();
     statusBarEndboss = new StatusBarEndboss();
     throwableObjects = [];
-    coin = [];
+    coin;
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
         this.canvas = canvas;
         this.keyboard = keyboard;
+        this.coin = this.level.coins || [];
         this.draw();
         this.setWorld();
         this.run();
@@ -81,7 +82,8 @@ class World {
         this.addToObjectMap(this.level.enemies);
         this.addToMap(this.statusBarEndboss);
         this.addToObjectMap(this.throwableObjects);
-        this.addToObjectMap(this.coin); 
+        this.addToObjectMap(this.coin);
+        this.addToObjectMap(this.level.bottles);
         this.ctx.translate(-this.camera_x, 0);
         
 
