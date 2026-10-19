@@ -3,6 +3,8 @@ class Character extends MovableObject {
     width = 120;
     height = 300;
     speed = 10;
+    bottles = 0;
+    coins = 0;
 
     IMAGES_WALKING = [
         'img/2_character_pepe/2_walk/W-21.png',
