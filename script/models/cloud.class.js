@@ -6,8 +6,8 @@ class Cloud extends MovableObject {
     
 
 
-    constructor() {
-        super().loadImage('img/5_background/layers/4_clouds/1.png');
+    constructor(imagePath) {
+        super().loadImage(imagePath);
     
         this.x = Math.random() * 2500; // Zahl zwischen 200 und 2500
         this.animate();
