@@ -1,13 +1,10 @@
-class Coin extends MovableObject {
+class Coin extends Object {
     y = 165;
 
-    IMAGES = [
-        'img/8_coin/coin_1.png',
-        'img/8_coin/coin_2.png',
-    ]
 
-    constructor(x = Math.random() * 300) {
-        super().loadImage(this.IMAGES);
+    constructor(x, y) {
+        super().loadImage('img/8_coin/coin_1.png');
+        this.x = 200 + Math.random() * 2500; 
         this.x = x + 150;
         this.y = y;
         this.height = 50;

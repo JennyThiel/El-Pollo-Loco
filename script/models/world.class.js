@@ -19,7 +19,6 @@ class World {
         this.draw();
         this.setWorld();
         this.run();
-
     }
 
     setWorld() {
@@ -82,7 +81,7 @@ class World {
         this.addToObjectMap(this.level.enemies);
         this.addToMap(this.statusBarEndboss);
         this.addToObjectMap(this.throwableObjects);
-        this.addToObjectMap(this.coin);
+        this.addToObjectMap(this.coin); 
         this.ctx.translate(-this.camera_x, 0);
         
 
