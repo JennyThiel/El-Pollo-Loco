@@ -17,6 +17,7 @@ class World {
         this.canvas = canvas;
         this.keyboard = keyboard;
         this.coin = this.level.coins || [];
+        this.bottlesStart = this.level.bottles.slice();
         this.draw();
         this.setWorld();
         this.run();
@@ -31,14 +32,18 @@ class World {
         setInterval(() => {
             this.checkCollisions();
             this.checkThrowObjects();
+            this.checkBottleCollisions();
         }, 200);
     }
 
     checkThrowObjects(){
-        if (this.keyboard.D) {
+        if (this.keyboard.D && this.character.bottles > 0) {
             let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
             this.throwableObjects.push(bottle);
-        } 
+            this.character.bottles--;
+            this.keyboard.D = false;
+            this.updateBottleBar();
+        }
     }
 
     checkCollisions() {
@@ -50,13 +55,38 @@ class World {
         });
     }
 
-    checkPickUp() {
-        this.level.throwableObjects.forEach((throwableObject) => {
-            if (this.character.isColliding(throwableObject)) {
-                this.character.pull();
-                this.statusBarBottle.setPercentage(this.character.energy)
+    checkBottleCollisions() {
+        for (let i = this.level.bottles.length - 1; i >= 0; i--) {
+            if (this.isBottleColliding(this.level.bottles[i])) {
+                this.collectBottle(i);
             }
-        });
+        }
+    }
+
+    isBottleColliding(bottle) {
+        let offset = bottle.offset || { top: 0, left: 0, right: 0, bottom: 0 };
+        let c = this.character;
+        return c.x + c.width > bottle.x + offset.left &&
+            c.x < bottle.x + bottle.width - offset.right &&
+            c.y + c.height > bottle.y + offset.top &&
+            c.y < bottle.y + bottle.height - offset.bottom;
+    }
+
+    collectBottle(index) {
+        this.level.bottles.splice(index, 1);
+        this.character.bottles++;
+        this.updateBottleBar();
+        this.respawnBottles();
+    }
+
+    respawnBottles() {
+        if (this.level.bottles.length === 0) {
+            this.level.bottles = this.bottlesStart.slice();
+        }
+    }
+
+    updateBottleBar() {
+        this.statusBarBottle.setPercentage(Math.min(100, this.character.bottles * 20));
     }
 
     // checkCollisionsJump() {

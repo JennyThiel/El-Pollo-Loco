@@ -63,10 +63,6 @@ const level1 = new Level (
         new Bottle(1600, 1),
         new Bottle(2000, 0),
         new Bottle(600, 0),
-        new Bottle(1300, 1),
-        new Bottle(1400, 0),
-        new Bottle(1800, 1),
-        new Bottle(21000, 0),
     ],
 
 );

@@ -25,7 +25,6 @@ class ThrowableObject extends MovableObject {
         this.height = 60;
         this.width = 40;
         this.offset = { top: 10, left: 10, right: 10, bottom: 10 };
-        this.direction = direction;
         this.groundY = 360;
         this.splashed = false;
         this.throw();

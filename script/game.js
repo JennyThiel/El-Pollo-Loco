@@ -26,7 +26,7 @@ window.addEventListener('keydown', (e) => {
     if (e.keyCode == 32) {
         keyboard.SPACE = true;
     }
-    if (e.keyCode == 68) {
+    if (e.keyCode == 68 && !e.repeat) {
         keyboard.D = true;
     }
     if (e.keyCode == 69) {
