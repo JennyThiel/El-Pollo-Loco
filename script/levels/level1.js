@@ -45,14 +45,14 @@ const level1 = new Level (
     ],
 
     [
-        new Coin(150),
         new Coin(300),
-        new Coin(500),
-        new Coin(750),
-        new Coin(1000),
-        new Coin(1300),
-        new Coin(1600),
-        new Coin(1900),
+        new Coin(450),
+        new Coin(700),
+        new Coin(900),
+        new Coin(1150),
+        new Coin(1450),
+        new Coin(1750),
+        new Coin(2050),
         new Coin(2200),
     ],
 

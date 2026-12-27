@@ -10,13 +10,15 @@ class World {
     statusBarCoin = new StatusBarCoin();
     statusBarEndboss = new StatusBarEndboss();
     throwableObjects = [];
-    coin;
+    coins;
+    coinsStart = [];
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
         this.canvas = canvas;
         this.keyboard = keyboard;
-        this.coin = this.level.coins || [];
+        this.coins = this.level.coins || [];
+        this.coinsStart = this.coins.slice();
         this.bottlesStart = this.level.bottles.slice();
         this.draw();
         this.setWorld();
@@ -33,6 +35,7 @@ class World {
             this.checkCollisions();
             this.checkThrowObjects();
             this.checkBottleCollisions();
+            this.checkCoinCollisions();
             this.checkThrowableCollisions();
         }, 200);
     }
@@ -65,12 +68,7 @@ class World {
     }
 
     isBottleColliding(bottle) {
-        let offset = bottle.offset || { top: 0, left: 0, right: 0, bottom: 0 };
-        let c = this.character;
-        return c.x + c.width > bottle.x + offset.left &&
-            c.x < bottle.x + bottle.width - offset.right &&
-            c.y + c.height > bottle.y + offset.top &&
-            c.y < bottle.y + bottle.height - offset.bottom;
+        return this.isCollidingWithOffsets(this.character, bottle);
     }
 
     collectBottle(index) {
@@ -88,6 +86,24 @@ class World {
 
     updateBottleBar() {
         this.statusBarBottle.setPercentage(Math.min(100, this.character.bottles * 20));
+    }
+
+    checkCoinCollisions() {
+        for (let i = this.coins.length - 1; i >= 0; i--) {
+            if (this.isCollidingWithOffsets(this.character, this.coins[i])) {
+                this.collectCoin(i);
+            }
+        }
+    }
+
+    collectCoin(index) {
+        this.coins.splice(index, 1);
+        this.character.coins++;
+        this.updateCoinBar();
+    }
+
+    updateCoinBar() {
+        this.statusBarCoin.setPercentage(Math.round(this.character.coins / this.coinsStart.length * 100));
     }
 
     checkThrowableCollisions() {
@@ -119,12 +135,16 @@ class World {
     }
 
     isBottleHittingEnemy(bottle, enemy) {
-        let bo = bottle.offset || { top: 0, left: 0, right: 0, bottom: 0 };
-        let eo = enemy.offset || { top: 0, left: 0, right: 0, bottom: 0 };
-        return bottle.x + bottle.width - bo.right > enemy.x + eo.left &&
-            bottle.x + bo.left < enemy.x + enemy.width - eo.right &&
-            bottle.y + bottle.height - bo.bottom > enemy.y + eo.top &&
-            bottle.y + bo.top < enemy.y + enemy.height - eo.bottom;
+        return this.isCollidingWithOffsets(bottle, enemy);
+    }
+
+    isCollidingWithOffsets(a, b) {
+        let ao = a.offset || { top: 0, left: 0, right: 0, bottom: 0 };
+        let bo = b.offset || { top: 0, left: 0, right: 0, bottom: 0 };
+        return a.x + a.width - ao.right > b.x + bo.left &&
+            a.x + ao.left < b.x + b.width - bo.right &&
+            a.y + a.height - ao.bottom > b.y + bo.top &&
+            a.y + ao.top < b.y + b.height - bo.bottom;
     }
 
     // checkCollisionsJump() {
@@ -150,7 +170,7 @@ class World {
         this.addToObjectMap(this.level.enemies);
         this.addToMap(this.statusBarEndboss);
         this.addToObjectMap(this.throwableObjects);
-        this.addToObjectMap(this.coin);
+        this.addToObjectMap(this.coins);
         this.addToObjectMap(this.level.bottles);
         this.ctx.translate(-this.camera_x, 0);
         
