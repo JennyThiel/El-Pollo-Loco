@@ -27,6 +27,7 @@ class ThrowableObject extends MovableObject {
         this.offset = { top: 10, left: 10, right: 10, bottom: 10 };
         this.groundY = 360;
         this.splashed = false;
+        this.splashDone = false;
         this.throw();
         this.animate();
     }
@@ -43,8 +44,14 @@ class ThrowableObject extends MovableObject {
         this.speedY = 30;
         this.applyGravity();
         setInterval(() => {
-            this.x += 10;
+            if (!this.splashed) {
+                this.x += 10;
+            }
         }, 25);
+    }
+
+    isAboveGround() {
+        return !this.splashed;
     }
 
     splash() {
@@ -57,6 +64,7 @@ class ThrowableObject extends MovableObject {
             this.playAnimationOnce(this.IMAGES_SPLASH);
             if (this.currentDeadImage >= this.IMAGES_SPLASH.length) {
                 clearInterval(splashInterval);
+                this.splashDone = true;
             }
         }, 100);
     }

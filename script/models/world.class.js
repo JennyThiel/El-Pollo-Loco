@@ -33,6 +33,7 @@ class World {
             this.checkCollisions();
             this.checkThrowObjects();
             this.checkBottleCollisions();
+            this.checkThrowableCollisions();
         }, 200);
     }
 
@@ -87,6 +88,36 @@ class World {
 
     updateBottleBar() {
         this.statusBarBottle.setPercentage(Math.min(100, this.character.bottles * 20));
+    }
+
+    checkThrowableCollisions() {
+        for (let i = this.throwableObjects.length - 1; i >= 0; i--) {
+            let bottle = this.throwableObjects[i];
+            if (bottle.splashDone) {
+                this.throwableObjects.splice(i, 1);
+            } else if (!bottle.splashed) {
+                this.checkBottleHitsEnemy(bottle);
+            }
+        }
+    }
+
+    checkBottleHitsEnemy(bottle) {
+        for (let enemy of this.level.enemies) {
+            if (bottle.splashed) break;
+            if (!enemy.isDead() && this.isBottleHittingEnemy(bottle, enemy)) {
+                bottle.splash();
+                enemy.hit();
+            }
+        }
+    }
+
+    isBottleHittingEnemy(bottle, enemy) {
+        let bo = bottle.offset || { top: 0, left: 0, right: 0, bottom: 0 };
+        let eo = enemy.offset || { top: 0, left: 0, right: 0, bottom: 0 };
+        return bottle.x + bottle.width - bo.right > enemy.x + eo.left &&
+            bottle.x + bo.left < enemy.x + enemy.width - eo.right &&
+            bottle.y + bottle.height - bo.bottom > enemy.y + eo.top &&
+            bottle.y + bo.top < enemy.y + enemy.height - eo.bottom;
     }
 
     // checkCollisionsJump() {
