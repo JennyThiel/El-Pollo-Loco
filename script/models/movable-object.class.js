@@ -18,11 +18,7 @@ class MovableObject extends DrawableObject {
     }
 
     isAboveGround() {
-        if (this instanceof ThrowableObject) { //throwableObjects shut allways fall
-            return true;
-        } else {
-            return this.y < 135;
-        }   
+        return this.y < this.groundY;
     }
 
     // character.isColliding(chicken);

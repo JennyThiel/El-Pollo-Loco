@@ -51,7 +51,7 @@ class ThrowableObject extends MovableObject {
     }
 
     isAboveGround() {
-        return !this.splashed;
+        return !this.splashed && this.y < this.groundY;
     }
 
     splash() {

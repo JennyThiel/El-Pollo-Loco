@@ -97,7 +97,14 @@ class World {
                 this.throwableObjects.splice(i, 1);
             } else if (!bottle.splashed) {
                 this.checkBottleHitsEnemy(bottle);
+                this.checkBottleOnGround(bottle);
             }
+        }
+    }
+
+    checkBottleOnGround(bottle) {
+        if (!bottle.splashed && bottle.y + bottle.height >= bottle.groundY) {
+            bottle.splash();
         }
     }
 
