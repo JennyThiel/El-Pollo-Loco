@@ -15,7 +15,6 @@ class Coin extends MovableObject {
         this.width = 50;
         this.offset = { top: 10, left: 10, right: 10, bottom: 10 };
         this.animate();
-
     }
 
     animate() {

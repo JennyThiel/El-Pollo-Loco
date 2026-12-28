@@ -2,9 +2,6 @@ class Cloud extends MovableObject {
     y = 15;
     width = 550;
     height = 200;
-    
-    
-
 
     constructor(imagePath) {
         super().loadImage(imagePath);
@@ -18,7 +15,4 @@ class Cloud extends MovableObject {
             this.moveLeft();
         },1000 / 30); 
     }
-
- 
-
 }

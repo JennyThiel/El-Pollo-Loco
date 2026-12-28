@@ -25,7 +25,6 @@ class Chicks_small extends MovableObject {
         this.animate();
     }
 
-
     animate() {
         setInterval(() => {
             this.moveLeft();
@@ -35,6 +34,4 @@ class Chicks_small extends MovableObject {
             this.playAnimation(this.IMAGES_WALKING);
         },200);
     }
-    
-
 }
