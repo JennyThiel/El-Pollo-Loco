@@ -2,7 +2,7 @@
     font-family: 'Boogaloo';
     font-style: normal;
     font-weight: 400;
-    src: url('./fonts/Boogaloo.zip') format('truetype');
+    src: url('./fonts/Boogaloo-Regular.ttf') format('truetype');
 }
 
 body {
@@ -21,6 +21,7 @@ canvas {
 }
 
 button {
+    font-family: 'Boogaloo', sans-serif;
     width: 200px;
     height: 40px;
     text-align: center;
