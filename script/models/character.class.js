@@ -2,6 +2,7 @@ class Character extends MovableObject {
     y = 35;
     width = 120;
     height = 300;
+    offset = { top: 116, left: 18, right: 18, bottom: 2 };
     speed = 10;
     bottles = 0;
     coins = 0;

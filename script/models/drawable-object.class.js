@@ -19,13 +19,18 @@ class DrawableObject {
     }
 
     drawFrame(ctx) {
-        if (this instanceof Character || this instanceof Chicken || this instanceof Chicks_small || this instanceof Endboss) {
-            ctx.beginPath();
-            ctx.lineWidth = '2';
-            ctx.strokeStyle = 'blue';
-            ctx.rect(this.x, this.y, this.width, this.height);
-            ctx.stroke();
-        }
+        if (!(this instanceof Character || this instanceof Chicken || this instanceof Chicks_small || this instanceof Endboss)) return;
+        let o = this.offset || { top: 0, left: 0, right: 0, bottom: 0 };
+        this.strokeRect(ctx, this.x, this.y, this.width, this.height, 'blue');
+        this.strokeRect(ctx, this.x + o.left, this.y + o.top, this.width - o.left - o.right, this.height - o.top - o.bottom, 'red');
+    }
+
+    strokeRect(ctx, x, y, width, height, color) {
+        ctx.beginPath();
+        ctx.lineWidth = '2';
+        ctx.strokeStyle = color;
+        ctx.rect(x, y, width, height);
+        ctx.stroke();
     }
  
     /**

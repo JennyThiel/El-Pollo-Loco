@@ -52,7 +52,7 @@ class World {
 
     checkCollisions() {
         this.level.enemies.forEach((enemy) => {
-            if (this.character.isColliding(enemy)) {
+            if (this.isCollidingWithOffsets(this.character, enemy)) {
                 this.character.hit();
                 this.statusBar.setPercentage(this.character.energy)
             }  

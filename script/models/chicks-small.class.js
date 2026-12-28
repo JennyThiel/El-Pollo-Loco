@@ -2,6 +2,7 @@ class Chicks_small extends MovableObject {
     y = 390;
     height = 40;
     width = 35;
+    offset = { top: 3, left: 4, right: 4, bottom: 4 };
     
     IMAGES_WALKING = [
         'img/3_enemies_chicken/chicken_small/1_walk/1_w.png',
