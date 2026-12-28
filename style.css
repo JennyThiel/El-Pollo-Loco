@@ -2,7 +2,7 @@
     font-family: 'Boogaloo';
     font-style: normal;
     font-weight: 400;
-    src: url('./schriftarten/Boogaloo-Regular.ttf') format('truetype');
+    src: url('./fonts/Boogaloo.zip') format('truetype');
 }
 
 body {
