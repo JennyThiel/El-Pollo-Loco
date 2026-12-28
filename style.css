@@ -1,4 +1,12 @@
+@font-face {
+    font-family: 'Boogaloo';
+    font-style: normal;
+    font-weight: 400;
+    src: url('./schriftarten/Boogaloo-Regular.ttf') format('truetype');
+}
+
 body {
+    font-family: 'Boogaloo', sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
