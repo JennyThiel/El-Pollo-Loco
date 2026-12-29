@@ -138,7 +138,7 @@ class Character extends MovableObject {
 
     playIdleAnimation() {
         let idleTime = Date.now() - this.lastAction;
-        if (idleTime > 5000) {
+        if (idleTime > 12000) {
             this.playAnimation(this.IMAGES_LONG_IDLE);
         } else if (idleTime > 1000) {
             this.playAnimation(this.IMAGES_IDLE);
