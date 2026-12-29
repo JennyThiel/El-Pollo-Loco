@@ -5,11 +5,11 @@ const level1 = new Level (
         new Chicken(),
         new Chicken(),
         new Chicken(),
-        new ChicksSmall(),
-        new ChicksSmall(),
-        new ChicksSmall(),
-        new ChicksSmall(),
-        new ChicksSmall(),
+        new ChickSmall(),
+        new ChickSmall(),
+        new ChickSmall(),
+        new ChickSmall(),
+        new ChickSmall(),
         new Endboss()
     ],
     [

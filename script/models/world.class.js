@@ -35,12 +35,12 @@ class World {
             this.checkCollisions();
             this.checkThrowObject();
             this.checkBottleCollisions();
-            this.checkCoinCollisions();
+            this.checkThrowObjectCollisions();
             this.checkThrowableCollisions();
         }, 200);
     }
 
-    checkThrowObject(){
+    checkThrowObject() {
         if (this.keyboard.D && this.character.bottles > 0) {
             let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
             this.throwableObjects.push(bottle);
@@ -106,35 +106,34 @@ class World {
         this.statusBarCoin.setPercentage(Math.round(this.character.coins / this.coinsStart.length * 100));
     }
 
-    checkThrowableCollisions() {
+    checkThrowObjectCollisions() {
         for (let i = this.throwableObjects.length - 1; i >= 0; i--) {
             let bottle = this.throwableObjects[i];
             if (bottle.splashDone) {
                 this.throwableObjects.splice(i, 1);
             } else if (!bottle.splashed) {
-                this.checkBottleHitsEnemy(bottle);
-                this.checkBottleOnGround(bottle);
-            }
+                this.checkBottleCollidingEnemy(bottle);
+                this.checkBottleOnGroundSplash(bottle)             }
         }
     }
 
-    checkBottleOnGround(bottle) {
+    checkBottleOnGroundSplash(bottle) {
         if (!bottle.splashed && bottle.y + bottle.height >= bottle.groundY) {
             bottle.splash();
         }
     }
 
-    checkBottleHitsEnemy(bottle) {
+    checkBottleCollidingEnemy(bottle) {
         for (let enemy of this.level.enemies) {
             if (bottle.splashed) break;
-            if (!enemy.isDead() && this.isBottleHittingEnemy(bottle, enemy)) {
+            if (!enemy.isDead() && this.isBottleCollidingEnemy(bottle, enemy)) {
                 bottle.splash();
                 enemy.hit();
             }
         }
     }
 
-    isBottleHittingEnemy(bottle, enemy) {
+    isBottleCollidingEnemy(bottle, enemy) {
         return this.isCollidingWithOffsets(bottle, enemy);
     }
 

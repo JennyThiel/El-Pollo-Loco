@@ -19,7 +19,7 @@ class DrawableObject {
     }
 
     drawFrame(ctx) {
-        if (!(this instanceof Character || this instanceof Chicken || this instanceof ChicksSmall || this instanceof Endboss)) return;
+        if (!(this instanceof Character || this instanceof Chicken || this instanceof ChickSmall || this instanceof Endboss)) return;
         let o = this.offset || { top: 0, left: 0, right: 0, bottom: 0 };
         this.strokeRect(ctx, this.x, this.y, this.width, this.height, 'blue');
         this.strokeRect(ctx, this.x + o.left, this.y + o.top, this.width - o.left - o.right, this.height - o.top - o.bottom, 'red');
