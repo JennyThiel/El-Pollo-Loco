@@ -19,7 +19,7 @@ class ChicksSmall extends MovableObject {
         this.loadImages(this.IMAGES_WALKING);
         this.loadImages(this.IMAGES_DEAD);
 
-        this.x = 200 + Math.random() * 2500; // Zahl zwischen 200 und 700
+        this.x = 200 + Math.random() * 2500; // Zahl zwischen 200 und 2500
         this.speed = 0.15 + Math.random() * 0.25;
 
         this.animate();
@@ -33,5 +33,11 @@ class ChicksSmall extends MovableObject {
         setInterval(() => {
             this.playAnimation(this.IMAGES_WALKING);
         },200);
+
+        setInterval(() => {
+            if (this.isDead()) {
+                this.playAnimation(this.IMAGES_DEAD);
+            }
+        },200)
     }
 }

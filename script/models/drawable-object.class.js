@@ -9,7 +9,7 @@ class DrawableObject {
 
     // loadImage(path) {img/test.png}
     loadImage(path) {
-        this.img = new Image(); // tihs.img = document.getElementById('image') <img id="image" src>
+        this.img = new Image(); // this.img = document.getElementById('image') <img id="image" src>
         this.img.src = path;
     }
 

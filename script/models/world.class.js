@@ -4,7 +4,7 @@ class World {
     canvas;
     ctx; //context
     keyboard;
-    camera_x = 0;
+    cameraX = 0;
     statusBar = new StatusBar();
     statusBarBottle = new StatusBarBottle();
     statusBarCoin = new StatusBarCoin();
@@ -33,14 +33,14 @@ class World {
     run() {
         setInterval(() => {
             this.checkCollisions();
-            this.checkThrowObjects();
+            this.checkThrowObject();
             this.checkBottleCollisions();
             this.checkCoinCollisions();
             this.checkThrowableCollisions();
         }, 200);
     }
 
-    checkThrowObjects(){
+    checkThrowObject(){
         if (this.keyboard.D && this.character.bottles > 0) {
             let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
             this.throwableObjects.push(bottle);
@@ -157,14 +157,14 @@ class World {
 
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        this.ctx.translate(this.camera_x, 0);
+        this.ctx.translate(this.cameraX, 0);
         this.addToObjectMap(this.level.backgroundObjects);
-        this.ctx.translate(-this.camera_x, 0);
-        // ----- Space for Fixed Objeckts -----
+        this.ctx.translate(-this.cameraX, 0);
+        // ----- Space for Fixed Objects -----
         this.addToMap(this.statusBar);
         this.addToMap(this.statusBarBottle);
         this.addToMap(this.statusBarCoin);
-        this.ctx.translate(this.camera_x, 0); // Forwards
+        this.ctx.translate(this.cameraX, 0); // Forwards
         this.addToMap(this.character);
         this.addToObjectMap(this.level.clouds);
         this.addToObjectMap(this.level.enemies);
@@ -172,7 +172,7 @@ class World {
         this.addToObjectMap(this.throwableObjects);
         this.addToObjectMap(this.coins);
         this.addToObjectMap(this.level.bottles);
-        this.ctx.translate(-this.camera_x, 0);
+        this.ctx.translate(-this.cameraX, 0);
         
 
         // Draw() wird hier immer wieder aufgerufen

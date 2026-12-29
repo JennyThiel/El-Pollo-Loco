@@ -38,6 +38,6 @@ class Chicken extends MovableObject {
             if (this.isDead()) {
                 this.playAnimation(this.IMAGES_DEAD);
             }
-        })
+        },200)
     }   
 }

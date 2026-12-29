@@ -72,7 +72,7 @@ class Character extends MovableObject {
 
     world;
     lastAction = Date.now();
-    walking_sound = new Audio('sounds/walking.mp3');
+    walkingSound = new Audio('sounds/walking.mp3');
 
     constructor() {
         super().loadImage(this.IMAGES_WALKING[0]);
@@ -83,7 +83,6 @@ class Character extends MovableObject {
         this.loadImages(this.IMAGES_IDLE);
         this.loadImages(this.IMAGES_LONG_IDLE);
         this.applyGravity();
-        this.animate();
     }
 
     animate() {
@@ -94,7 +93,7 @@ class Character extends MovableObject {
     handleInput() {
         this.setLastAction();
         this.moveCharacter();
-        this.world.camera_x = -this.x + 100;
+        this.world.cameraX = -this.x + 100;
     }
 
     setLastAction() {
@@ -105,16 +104,16 @@ class Character extends MovableObject {
     }
 
     moveCharacter() {
-        this.walking_sound.pause();
+        this.walkingSound.pause();
         let k = this.world.keyboard;
-        if (k.RIGHT && this.x < this.world.level.level_end_x) {
+        if (k.RIGHT && this.x < this.world.level.levelEndX) {
             this.moveRight();
             this.otherDirection = false;
-            this.walking_sound.play();
+            this.walkingSound.play();
         }
         if (k.LEFT && this.x > -620) {
             this.moveLeft();
-            this.walking_sound.play();
+            this.walkingSound.play();
             this.otherDirection = true;
         }
         if (k.SPACE && !this.isAboveGround()) {
