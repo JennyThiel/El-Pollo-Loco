@@ -1,4 +1,4 @@
-class Chicks_small extends MovableObject {
+class ChicksSmall extends MovableObject {
     y = 390;
     height = 40;
     width = 35;
