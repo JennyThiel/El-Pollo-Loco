@@ -129,9 +129,15 @@ class World {
             if (!enemy.isDead() && this.isBottleCollidingEnemy(bottle, enemy)) {
                 bottle.splash();
                 enemy.hit();
+                if (enemy instanceof Endboss) {
+                    this.statusBarEndboss.setPercentage(enemy.energy);
+                }
+            }
+            if (enemy.isDead()) {
+                this.level.enemies.splice(this.level.enemies.indexOf(enemy), 1);
             }
         }
-    }
+    } 
 
     isBottleCollidingEnemy(bottle, enemy) {
         return this.isCollidingWithOffsets(bottle, enemy);
@@ -145,14 +151,6 @@ class World {
             a.y + a.height - ao.bottom > b.y + bo.top &&
             a.y + ao.top < b.y + b.height - bo.bottom;
     }
-
-    // checkCollisionsJump() {
-    //     this.level.character.forEach((character) => {
-    //         if (this.enemy.isColliding(character)) {
-    //             this.enemy.dead();
-    //         }
-    //     })
-    // }
 
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
