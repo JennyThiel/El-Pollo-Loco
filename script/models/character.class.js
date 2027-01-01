@@ -87,16 +87,20 @@ class Character extends MovableObject {
 
     animate() {
         setInterval(() => this.handleInput(), 1000 / 60);
-        setInterval(() => this.playCharacterAnimation(), 50);
+        setInterval(() => this.playCharacterAnimation(), 20);
     }
 
     handleInput() {
+        if (this.isDead()) {
+            this.walkingSound.pause();
+            return;
+        }
         this.setLastAction();
         this.moveCharacter();
         this.world.cameraX = -this.x + 100;
-    }
+    } 
 
-    setLastAction() {
+      setLastAction() {
         let k = this.world.keyboard;
         if (k.RIGHT || k.LEFT || k.SPACE || k.D || this.isAboveGround()) {
             this.lastAction = Date.now();
