@@ -9,6 +9,8 @@ class World {
     statusBarBottle = new StatusBarBottle();
     statusBarCoin = new StatusBarCoin();
     statusBarEndboss = new StatusBarEndboss();
+    gameEnded = false;
+    endScreenImage = null;
     throwableObjects = [];
     coins;
     coinsStart = [];
@@ -32,6 +34,7 @@ class World {
 
     run() {
         setInterval(() => {
+            if (this.gameEnded) return;
             this.checkCollisions();
             this.checkThrowObject();
             this.checkBottleCollisions();
@@ -52,7 +55,7 @@ class World {
 
     checkCollisions() {
         this.level.enemies.forEach((enemy) => {
-            if (this.isCollidingWithOffsets(this.character, enemy)) {
+             if (!enemy.isDead() && this.isCollidingWithOffsets(this.character, enemy)) {
                 this.character.hit();
                 this.statusBar.setPercentage(this.character.energy)
             }  
@@ -131,11 +134,14 @@ class World {
                 enemy.hit();
                 if (enemy instanceof Endboss) {
                     this.statusBarEndboss.setPercentage(enemy.energy);
+                    if (enemy.isDead()) {
+                        setTimeout(() => this.endGame(), 1500);
+                    }
                 }
             }
-            if (enemy.isDead()) {
+            if (enemy.isDead() && !(enemy instanceof Endboss)) {
                 this.level.enemies.splice(this.level.enemies.indexOf(enemy), 1);
-            }
+            } 
         }
     } 
 
@@ -152,8 +158,31 @@ class World {
             a.y + ao.top < b.y + b.height - bo.bottom;
     }
 
+    endGame() {
+        this.gameEnded = true;
+        this.level.enemies = this.level.enemies.filter(enemy => !(enemy instanceof Endboss) || !enemy.isDead());
+        this.showEndImage('img/You won, you lost/You Win A.png'); 
+    }
+
+    showEndImage(path) {
+        let img = new Image();
+        img.src = path;
+        this.endScreenImage = img;
+    }
+
+    drawEndScreen() {
+        if (this.endScreenImage && this.endScreenImage.complete) {
+            this.ctx.drawImage(this.endScreenImage, 0, 0, this.canvas.width, this.canvas.height);
+        }
+    }
+
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+         if (this.gameEnded) {
+            this.drawEndScreen();
+            requestAnimationFrame(() => this.draw());
+            return;
+        }
         this.ctx.translate(this.cameraX, 0);
         this.addToObjectMap(this.level.backgroundObjects);
         this.ctx.translate(-this.cameraX, 0);

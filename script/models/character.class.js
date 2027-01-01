@@ -91,7 +91,7 @@ class Character extends MovableObject {
     }
 
     handleInput() {
-        if (this.isDead()) {
+        if (this.isDead() ||  this.world.gameEnded) {
             this.walkingSound.pause();
             return;
         }
@@ -124,7 +124,7 @@ class Character extends MovableObject {
             this.jump();
         }
     }
-
+ 
     playCharacterAnimation() {
         if (this.isDead()) {
             this.playAnimationOnce(this.IMAGES_DEAD);
@@ -135,7 +135,7 @@ class Character extends MovableObject {
         } else if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
             this.playAnimation(this.IMAGES_WALKING);
         } else {
-            this.playIdleAnimation();
+            this.playIdleAnimation();  
         }
     }
 
