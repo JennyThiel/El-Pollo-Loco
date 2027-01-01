@@ -2,6 +2,7 @@ class Chicken extends MovableObject {
     y = 360;
     height = 60;
     width = 50;
+    energy = 5; 
     offset = { top: 4, left: 2, right: 2, bottom: 6 };
     
     IMAGES_WALKING = [

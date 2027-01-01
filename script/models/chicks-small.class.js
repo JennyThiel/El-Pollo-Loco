@@ -2,6 +2,7 @@ class ChickSmall extends MovableObject {
     y = 390;
     height = 40;
     width = 35;
+    energy = 5;
     offset = { top: 3, left: 4, right: 4, bottom: 4 };
     
     IMAGES_WALKING = [
